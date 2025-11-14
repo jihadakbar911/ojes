@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 1st Anniversary ❤</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #ffe5f0, #f3e5ff);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --accent: #ff7fa8;
+            --accent-soft: #ffc8dd;
+            --text-main: #4a314d;
+            --text-muted: #7b5c80;
+            --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.08);
+            --radius-lg: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+
+        /* ---------------- HERO SECTION ---------------- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-inner {
+            background: radial-gradient(circle at top left, #ffe5f4, #ffffff);
+            border-radius: 26px;
+            padding: 32px 24px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-inner::before {
+            content: "❤";
+            position: absolute;
+            font-size: 120px;
+            color: rgba(255, 143, 178, 0.12);
+            right: -10px;
+            top: -20px;
+        }
+
+        .tagline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 174, 204, 0.15);
+            color: var(--accent);
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .tagline span {
+            font-size: 16px;
+        }
+
+        .hero-title {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-title {
+                font-size: 38px;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .hero-date {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .hero-note {
+            font-size: 14px;
+            color: var(--accent);
+            font-style: italic;
+            margin-bottom: 22px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 480px) {
+            .hero-actions {
+                flex-direction: row;
+            }
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 8px 16px rgba(255, 127, 168, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 127, 168, 0.45);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text-main);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .btn-ghost:hover {
+            background: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .scroll-hint {
+            margin-top: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ---------------- GENERIC SECTION ---------------- */
+        section {
+            margin-top: 40px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .section-card {
+                padding: 26px 24px;
+            }
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        p {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        /* ---------------- TIMELINE ---------------- */
+        .timeline {
+            position: relative;
+            margin-top: 12px;
+            padding-left: 16px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 14px;
+            top: 4px;
+            bottom: 4px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-soft), rgba(255, 255, 255, 0));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 18px;
+        }
+
+        .timeline-bullet {
+            position: absolute;
+            left: 9px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: #fff;
+            border: 2px solid var(--accent);
+        }
+
+        .timeline-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .timeline-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .timeline-desc {
+            font-size: 13px;
+        }
+
+        /* ---------------- GALLERY ---------------- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .gallery-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 14px;
+            padding: 8px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            border-radius: 10px;
+            display: block;
+            object-fit: cover;
+            max-height: 180px;
+        }
+
+        .gallery-caption {
+            font-size: 12px;
+            color: var(--text-main);
+        }
+
+        /* ---------------- ALASAN SAYANG ---------------- */
+        .reasons-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-size: 13px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reason-card::before {
+            content: "♡";
+            position: absolute;
+            right: 8px;
+            top: 4px;
+            font-size: 18px;
+            color: rgba(255, 127, 168, 0.2);
+        }
+
+        /* ---------------- FOOTER / PENUTUP ---------------- */
+        .closing-text {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .signature {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .signature span {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* ---------------- SMALL EFFECTS ---------------- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ================= HERO SECTION ================= -->
+        <section class="hero">
+            <div class="hero-inner fade-in">
+                <div class="tagline">
+                    <span>💌</span> 1 Tahun Penuh Cerita Kita
+                </div>
+                <h1 class="hero-title">
+                    Happy 1st Anniversary, Buyyyy ❤
+                </h1>
+                <p class="hero-subtitle">
+                    Terima kasih sudah jadi sosok paling hangat dalam hidupku, yang selalu ada di tiap cerita – dari hari-hari paling sederhana sampai momen paling berharga.
+                </p>
+                <p class="hero-date">
+                    Kita mulai pada 14 November taun lalu – dan hari ini kita genap 1 tahun berjalan beriringan. 💫
+                </p>
+                <p class="hero-note">
+                    Satu tahun ini mungkin belum sempurna, tapi aku selalu bersyukur karena semuanya kulewati bareng kamu.
+                </p>
+
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="showLoveMessage()">
+                        Klik kalau kamu sayang aku 💕
+                    </button>
+                    <a href="#ucapan" class="btn btn-ghost">
+                        Lanjut baca suratku ✨
+                    </a>
+                </div>
+
+                <div class="scroll-hint">
+                    Geser ke bawah ya, ada banyak kenangan kita di sini. ⬇️
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= UCAPAN DARI AKU ================= -->
+        <section id="ucapan">
+            <!-- Bagian ucapan utama -->
+            <div class="section-card fade-in">
+                <h2 class="section-title">Ucapan dari Aku untuk Kamu</h2>
+                <p class="section-subtitle">
+                    Sedikit cerita dari hati yang pelan-pelan kamu jaga selama satu tahun ini. 💗
+                </p>
+                <p>
+                    Halo sayang, yang selalu berhasil bikin hariku jadi lebih ringan. Hari ini kita genap 1 tahun bareng, dan jujur, aku masih sering nggak nyangka sejauh ini kita udah jalan sama-sama. Di antara banyak hal yang bisa terjadi dalam hidup, aku bersyukur banget salah satunya adalah dipertemukan sama kamu.
+                </p>
+                <p>
+                    Aku jatuh cinta bukan cuma sama caramu tersenyum, tapi juga sama caramu peduli, cara kamu marah tapi tetap nggak bisa benar-benar jahat, cara kamu nanya “udah makan belum?” berkali-kali, dan semua perhatian kecil yang mungkin kelihatan sepele, tapi buat aku terasa sangat berarti. Kamu bikin aku ngerasa cukup, ngerasa pantas, dan ngerasa pulang.
+                </p>
+                <p>
+                    Terima kasih sudah sabar ngadepin aku yang kadang keras kepala, kadang overthinking tanpa alasan jelas, dan kadang capek sama hal-hal yang nggak penting. Kamu tetap milih bertahan, tetap milih dengerin, tetap milih gandeng tanganku pelan-pelan. Itu semua nggak pernah aku anggap hal kecil.
+                </p>
+                <p>
+                    Aku nggak tahu apa yang akan terjadi ke depan, tapi aku selalu punya harapan: semoga kita terus saling jaga, saling rangkul, dan saling pilih, meski dunia berubah dan hidup nggak selalu ramah. Semoga masih ada banyak ulang tahun hubungan yang bisa kita rayakan, dengan cerita yang makin dewasa, tapi rasa sayang yang selalu hangat.
+                </p>
+                <p>
+                    Pokoknya, terima kasih ya, sudah mau jadi rumah paling nyaman buat pulang dan tempat paling aman buat bercerita. Aku sayang kamu. Banget. 💖
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= TIMELINE KENANGAN ================= -->
+        <section id="timeline">
+            <div class="section-card fade-in">
+                <h2 class="section-title">Timeline Kenangan 1 Tahun Kita</h2>
+                <p class="section-subtitle">
+                    Beberapa momen yang selalu pingin aku simpan di kepala, di hati, dan sekarang di halaman kecil ini. ✨
+                </p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-bullet"></div>
+                        <div class="timeline-title">Pertama Kali Ngobrol</div>
+                        <div class="timeline-date">Sekitar awal hubungan – 02 Oktober 2024</div>
+                        <div class="timeline-desc">
+                            Malam itu awalnya cuma ngobrol biasa, tapi entah gimana obrolannya jadi panjang banget. Dari situ aku mulai ngerasa, “kayaknya sama dia tuh nyambung, ya.” Pelan-pelan, aku mulai nungguin hari-hari berikutnya buat ngobrol lagi sama kamu.
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-bullet"></div>
+                        <div class="timeline-title">Jalan-Jalan Pertama Kita</div>
+                        <div class="timeline-date"> 3 November 2024</div>
+                        <div class="timeline-desc">
+                            Deg-degan luar biasa, padahal cuma jalan biasa. Tapi setiap langkah berasa spesial karena aku jalan di sebelah kamu. Kita mungkin nggak ngapa-ngapain yang “wah”, tapi rasanya tenang aja, seolah dunia melambat sedikit supaya aku bisa lebih lama lihat kamu dari dekat.
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-bullet"></div>
+                        <div class="timeline-title">Momen Paling Kocak sama kesian juga si sebenernya hahahha</div>
+                        <div class="timeline-date"> 29 Oktober 2024</div>
+                        <div class="timeline-desc">
+                            Ini kocak tuh pas udahnya sii. kalo pas kejadian mah kesian. soalnya kamu kan jatoh di motor tea bwhahahah.
+                        </div>
+                    </div>
+
+
+                    <div class="timeline-item">
+                        <div class="timeline-bullet"></div>
+                        <div class="timeline-title">Hari Ini: 1 Tahun Bersama</div>
+                        <div class="timeline-date">14 November 2025</div>
+                        <div class="timeline-desc">
+                            Hari ini, kita lihat ke belakang dan sadar… ternyata sudah sejauh ini ya kita. Banyak cerita yang mungkin orang lain nggak tahu, tapi akan selalu jadi bagian dari kita. Semoga ini bukan akhir dari perjalanan, tapi justru awal dari banyak bab baru yang lebih indah.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= GALERI FOTO ================= -->
+        <section id="galeri">
+            <div class="section-card fade-in">
+                <h2 class="section-title">Galeri Kenangan Kita</h2>
+                <p class="section-subtitle">
+                    Beberapa potongan momen yang semoga nanti bisa kamu lihat lagi dan senyum pelan-pelan. 📸
+                </p>
+
+                <!-- 
+                    NOTE:
+                    Ganti atribut src di bawah ini dengan file foto kalian sendiri
+                    misalnya: src="foto-kita-1.jpg" atau URL dari internet / Google Drive yang sudah bisa diakses.
+                -->
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="img/foto1.jpg" alt="Pertama kali ketemu">
+                        <div class="gallery-caption">
+                            Foto pertama kita, masih agak malu-malu tapi mataku diam-diam bahagia banget.
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="img/foto2.jpg" alt="Jalan bareng">
+                        <div class="gallery-caption">
+                            Hari di mana kita cuma jalan tanpa tujuan jelas, tapi rasanya pulang ke tempat yang tepat.
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="img/foto4.jpg" alt="Selfie kocak">
+                        <div class="gallery-caption">
+                            Selfie kocak yang kalau dilihat lagi bikin ketawa, tapi juga bikin kangen kamu.
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="img/foto3.jpg" alt="Momen spesial">
+                        <div class="gallery-caption">
+                            Satu foto yang selalu bikin aku mikir, “makasih ya, sudah memilih aku sejauh ini.”
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ALASAN AKU SAYANG KAMU ================= -->
+        <section id="alasan">
+            <div class="section-card fade-in">
+                <h2 class="section-title">Alasan Aku Sayang Kamu</h2>
+                <p class="section-subtitle">
+                    Sebenernya banyak banget, tapi ini beberapa yang paling sering aku rasain. 💞
+                </p>
+
+                <div class="reasons-list">
+                    <div class="reason-card">
+                        Kamu selalu sabar ngadepin semua versiku; yang lagi senang, lagi lelah, bahkan yang lagi nggak jelas maunya apa.
+                    </div>
+                    <div class="reason-card">
+                        Kamu nggak pernah capek ngingetin hal-hal kecil, kayak makan tepat waktu, istirahat yang cukup, dan jangan terlalu keras sama diri sendiri.
+                    </div>
+                    <div class="reason-card">
+                        Di depan kamu, aku nggak perlu pura-pura kuat. Aku boleh cerita apa aja, dan kamu tetap nerima aku apa adanya.
+                    </div>
+                    <div class="reason-card">
+                        Kamu nggak cuma jadi pasangan, tapi juga sahabat yang bisa diajak bercanda receh sampai ngobrol soal hal-hal serius.
+                    </div>
+                    <div class="reason-card">
+                        Kamu punya cara unik buat nenangin aku, bahkan cuma lewat chat atau suara yang kamu kirim.
+                    </div>
+                    <div class="reason-card">
+                        Kamu selalu berusaha hadir, meski kadang sama-sama sibuk. Usaha kecilmu itu yang bikin aku ngerasa dihargai.
+                    </div>
+                    <div class="reason-card">
+                        Kamu ngajarin aku banyak hal tentang sabar, percaya, dan berani buat milih tetap bertahan.
+                    </div>
+                    <div class="reason-card">
+                        Sederhananya, dunia berasa lebih ringan kalau ada kamu. Dan itu buat aku alasan yang cukup besar buat terus sayang sama kamu.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PENUTUP ================= -->
+        <section id="penutup">
+            <div class="section-card fade-in">
+                <h2 class="section-title">Untuk Tahun-Tahun Berikutnya</h2>
+                <p class="section-subtitle">
+                    1 tahun ini baru permulaan. Semoga kita dikasih kesempatan buat terus tumbuh bareng, ya. 🌙
+                </p>
+
+                <p class="closing-text">
+                    Terima kasih sudah bertahan sampai sejauh ini, sudah memilih untuk tetap tinggal, dan sudah mau pelan-pelan belajar saling mengerti. Aku tahu kita nggak sempurna, tapi aku percaya selama kita masih saling menggenggam dan saling ngobrol, kita selalu punya cara buat nemuin jalan pulang ke satu sama lain.
+                </p>
+                <p class="closing-text">
+                    Semoga ini bukan cuma jadi anniversary yang kita rayakan sekali, tapi jadi awal dari banyak tahun yang nantinya akan kita lihat lagi sambil senyum, “ternyata kita sejauh ini, ya.” Apa pun yang terjadi nanti, hari ini aku cuma mau bilang: aku sayang kamu, hari ini, besok, dan seterusnya.
+                </p>
+                 <p class="closing-text">
+                    Dan juga. semoga di Anniversary berikutnya, kamu udah bisa ngerasain hasil kerja keras aku. Gaperlu nunggu lama lama buat main lagi. Doain yaa sayanggg. Hihi. ❤
+
+                <p class="signature">
+                    Dari <span>Ojess</span> untuk <span>Alyaaa</span> ❤
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Efek fade-in sederhana saat halaman selesai dimuat
+        document.addEventListener("DOMContentLoaded", function () {
+            var elements = document.querySelectorAll(".fade-in");
+            elements.forEach(function (el, index) {
+                setTimeout(function () {
+                    el.classList.add("show");
+                }, 150 * index);
+            });
+        });
+
+        // Tombol interaksi manis
+        function showLoveMessage() {
+            alert("lopyuu buyyyy");
+        }
+    </script>
+</body>
+</html>
